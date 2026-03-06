@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LFA Applied to CNNs – Project Page</title>
+  <title>MGiaD – Project Page</title>
   <link rel="icon" type="image/png" href="./assets/images/Browser_Icon.png" />
   <!-- Tailwind (via CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -87,7 +87,8 @@
       <!-- HERO -->
       <header class="text-center mb-12">
         <h1 class="text-4xl font-extrabold leading-tight">
-          LFA Applied to CNNs: Efficient Singular Value Decomposition of Convolutional Mappings by Local Fourier Analysis
+          MGiaD: Multigrid in all dimensions - Efficiency and robustness by weight sharing and coarsening in resolution and
+          channel dimensions
         </h1>
 
         <!-- AUTHORS -->
@@ -95,23 +96,21 @@
           <a href="mailto:vanbetteray[at]uni-wuppertal.de"
             class="text-blue-600 hover:underline" target="_blank"
             rel="noopener noreferrer">Antonia van Betteray</a><sup>2</sup> •
+            <a href="https://osvia.github.io/team.html"
+              class="text-blue-600 hover:underline" target="_blank"
+              rel="noopener noreferrer">Matthias Rottmann</a><sup>2</sup> •
           <a href="mailto:kkahl[at]uni-wuppertal.de"
             class="text-blue-600 hover:underline" target="_blank"
-            rel="noopener noreferrer">Karsten Kahl</a><sup>1</sup> •
-          <a href="https://osvia.github.io/team.html"
-            class="text-blue-600 hover:underline" target="_blank"
-            rel="noopener noreferrer">Matthias Rottmann</a><sup>2</sup>
+            rel="noopener noreferrer">Karsten Kahl</a><sup>1</sup> 
         </p>
 
         <!-- AFFILIATION FOOTNOTE -->
         <p class="text-xs text-gray-500 mt-1">
-          <sup>1</sup> Department&nbsp;of&nbsp;Mathematics, University&nbsp;of&nbsp;Wuppertal, Wuppertal, Germany
+          <sup>1</sup> Applied Computer Science Group, University of Wuppertal, Wuppertal, Germany
           <br>
-          <sup>2</sup> Institute of Computer Science, University of Osnabrück, Osnabrück, Germany
+          <sup>2</sup> Computer Vision and Robust AI Lab Osnabrueck University - Institute of Computer Science
           <br><br>
-          Frontiers in Artificial Intelligence and Applications, Volume 413
-          <br>
-          ECAI 2025 doi: "10.3233/FAIA250793"
+          Workshop on Resource Efficient Deep Learning for Computer Vision, ICCV Workshop, 2023
         </p>
 
         <!-- LOGO STRIP -->
@@ -188,48 +187,8 @@
       <section id="abstract" class="space-y-4 lg:max-w-6xl  lg:mx-auto">
         <h2 class="text-2xl font-semibold">Abstract</h2>
         <p>
-          The singular values of convolutional mappings encode interesting spectral properties, which can be used, e.g., to improve generalization and robustness of convolutional neural networks as well as to facilitate model compression. However, the computation of singular values is typically very resource-intensive. The naive approach involves unrolling the convolutional mapping along the input and channel dimensions into a large and sparse two-dimensional matrix, making the exact calculation of all singular values infeasible due to hardware limitations. In particular, this is true for matrices that represent convolutional mappings with large inputs and a high number of channels. Existing efficient methods leverage the Fast Fourier transformation (FFT) to transform convolutional mappings into the frequency domain, enabling the computation of singular values for matrices representing convolutions with larger input and channel dimensions. For a constant number of channels in a given convolution, an FFT can compute N singular values in O(N log N) complexity. In this work, we propose an approach of complexity O(N) based on local Fourier analysis, which additionally exploits the shift invariance of convolutional operators. We provide a theoretical analysis of our algorithm’s runtime and validate its efficiency through numerical experiments. Our results demonstrate that our proposed method is scalable and offers a practical solution to calculate the entire set of singular values – along with the corresponding singular vectors if needed – for high-dimensional convolutional mappings.
+          Deep convolutional neural networks (CNNs) for image classification are made up of 10–100 million learnable parameters, i.e. weights. Despite their high classification accuracy these networks are heavily overparameterized. Thus, a reduction in weight count is desirable, however it may induce an undesirable bias. This trade-off is referred to as “bias-complexity trade-off”, which constitutes a fundamental problem of machine $\text{learning}^2$. We address this problem by introducing a CNN architecture that achieves a more favorable bias-complexity trade-off, in terms of an accuracy-weight trade-off, by exploiting $\text{multigrid}^3$ inspired ideas. Similar to state-of-the-art architectures, its weight count scales linear in the resolution dimensions and substantial reductions are achieved by appropriate weight sharing. A hierarchical structure w.r.t.the channel dimensions facilitates linear scaling of the weight count. In combination, we obtain an architecture whose number of weights scales only linearly in all relevant dimensions, i.e., the input resolution and number of available channels. We introduce an architecture that establishes multigrid structures in all relevant dimensions, contributing a drastically improved accuracy-parameter trade-off. Our experiments show that this structured reduction in weight count reduces overparameterization and additionally improves performance over state-of-the-art ResNet architectures on typical image classification benchmarks.
         </p>
-      </section>
-
-      <!-- MOTIVATION -->
-      <section id="motivation" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto">
-        <h2 class="text-2xl font-semibold">Motivation</h2>
-        <p>
-          Let $ A: \mathbb{R}^{m \times n \times c_{in}} \longrightarrow \mathbb{R}^{m \times n \times c_{out}} $a convolution mapping, i.e., a linear and translation-invariant transformation with $m, n$ spatial input dimension and $c_{in}$ and $c_{out}$  the respective number of input and output channels. The singular values of such a mapping reveals for example insights into regularization and robustness. However, the singular value decomposition is typically computed from matrices. In matrix representation, the convolution becomes a large sparse banded matrix, cf., Fig. 1(a).  If $m = n$ and $c = c_{in} = c_{out}$ the computation complexity to compute the SVD of the convolution matrix is $\mathcal{O}(n^6c^3)$. It is easy to see, that this explicit SVD computation becomes infeasible.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
-          <!-- Left card -->
-          <div class="space-y-3">
-            <h3 class="text-xl font-semibold mb-3 text-center">
-            </h3>
-            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
-              <img
-                src="./assets/images/conv_matrix-1.png"
-                alt="motivation_image0"
-                loading="lazy"
-                class="w-full md:w-2/3 h-auto object-cover"
-              />
-            </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Figure 1 (a), Matrix representation of convolution on input.</sub>
-          </div>
-        
-          <!-- Right card -->
-          <div class="space-y-3">
-            <h3 class="text-xl font-semibold mb-3 text-center">
-            </h3>
-            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
-              <img
-                src="./assets/images/block_matrices-1.png"
-                alt="motivation_image1"
-                loading="lazy"
-                class="w-full md:w-2/3 h-auto object-cover"
-              />
-            </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Figure 1 (b), Matrix composed of $m \cdot n$ blocks  of size $c_{in} \times c_{out}$</sub>
-          </div>
-        </div>
-        
       </section>
 
      <!-- METHOD OVERVIEW -->
@@ -237,18 +196,17 @@
         <h2 class="text-2xl font-semibold">Method Overview</h2>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          To efficiently compute the SVD for large convolution mappings for large input and channel dimensions, we exploit the translation-invariance by using local Fourier analysis, which is a method developed for the analysis of iterative solvers. We make use of the convolution theorem, that states, that convolutions diagonalize under Fourier transform. In particular, by the application of a Fourier transform, the convolution becomes a block-diagonal operator and instead of computing the SVD from the large sparse matrix, the SVD can be computed from the smaller, independent block matrices.
+          The solution $u$ of large system of (non)-linear equations $Au=f$, with $A$ the system matrix and $f$ the right-hand side, is approximated iteratively via stationary iterative schemes
+          $$ u^{(i+1)} = u^{(i)} + B(f- Au^{(i)}), \;\;\; i = 0,1, ...,$$
+          where $f - Au^{(i)}$ is called the residual. 
         </p>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          A related approach is based on FFT and requires a complexity of $\mathcal{O}(n^2c^2(c + \log n))$. By exploiting the translation-invariance of the convolution operator, our approach requires only a complexity of $\mathcal{O}(n^2 c^3)$, which is asymptotically optimal with respect to the input dimension.
+          Typically $B \approx A^{-1}$ and the (unknown) error is propagated in each iteration as $$ e^{(i)} = (I - BA) e^{(i)}.$$
+          The system matrix $A$ does not change with the iteration, the operator $B$ can be changed with the iteration. 
         </p>
 
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          To formalize this, we express convolutional mappings as multiplication operators. To that end, we assume periodic boundary conditions, which corresponds to an infinite repetition of the input across space. Furthermore, the convolution acts on a local neighborhood $\mathcal{N}$, e.g., a $3 \times 3$ kernel centered around a spatial coordinate $x$, cf. Fig. 2)
-        </p>
-
-        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8">
+        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
@@ -258,57 +216,145 @@
                 class="w-full max-w-xs h-auto object-contain"
               >
             </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Figure 2, $3 \times 3$ kernel neighborhood centered around $x$.</sub>
+            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">ResNet-block</sub>
           </div>
-        </div>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Collecting all coupled input and output channels corresponding to each neighboorhood $\delta \in \mathcal{N}$ location yields a matrix
-          $ M_A^{(\delta)} \in \mathbb{R}^{c_{out}} \times  \mathbb{R}^{c_{in}}.$
-          With that the convolution of $A$ with an input $f$ evaluated at $x$ can be written as a multiplication operator
-          $
-            (A *f)(x) = \sum_{\delta \in \mathcal{N}} M_A^{(\delta)}  \cdot f(x + \delta).
-          $
-          To apply the convolution theorem, we choose the Fourier mode $f_k = e^{2 \pi \mathtt{i} \langle k, x \rangle}$ as ansatz function, with $k$ denoting a frequency. The convolution of $A$ with $f_k$ reduces to
-          $
-          (A \ast f_k)(x) = \sum_{\delta \in \mathcal{N}} M^{(\delta)}_{A} \cdot e^{2 \pi \mathtt{i} \langle k, x + \delta \rangle} = \underbrace{\left(
-                  \sum_{\delta \in \mathcal{N}} M^{(\delta)}_{A} \cdot e^{2 \pi \mathtt{i} \langle k, \delta \rangle}
-                  \right)}_{A_k}
-                  e^{2 \pi \mathtt{i} \langle k, x \rangle} = A_k \cdot f_k,
-          $
-          i.e., a matrix vector multiplication.
+          The factor $(I-BA)$ structurally resembles a ResNet-block, where $A$ and $B$ are learnable convolutions. Nevertheless, the structural similar yields motivation for reusing the operators $A$ and $B$ ins ResNet-blocks. Though iterative methods are characterized by a fast decay of the error in the first iterations (smoothing), they suffer from a drastic decrease of the convergence rate. To speed up convergence, solutions from coarser resolutions are used to approximate the true solution. To that end the residual is restricted to the next coarser resolution level $\ell + 1$ as $r_{\ell + 1} = R_\ell^{\ell +1}e_{\ell}$, where the restriction operator $R_\ell^{\ell +1}$ is a pooling operation. The residual problem on the coarse grid is solved directly and with the coarse-grid solution the approximated solution on the fine grid is corrected accordingly. Recursively repeating this scheme yields a multi-grid structure.
+        </p>
+        
+
+        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+          Since we deal with non-linear problems in deep learning, an initial guess for the solution on the coarser resolution is required, given by $u^{\ell +1} = \Pi_\ell^{\ell +1}$. 
+        </p>
+      </section>
+
+
+      <!-- Multigrid in CNNs -->
+      <section id="method" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto min-w-0 break-words [overflow-wrap:anywhere]">
+        <h2 class="text-2xl font-semibold">Multigrid in CNNs</h2>
+
+        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+          In deep learning we assume that data $f$ and features $u$ are related by (convolutional) mappings $A$ and $B$, which can be chosen as
+          $$A: \mathbb{R}^{m \times n \times c} \rightarrow \mathbb{R}^{m \times n \times h}, \text{s.t. } \; A(u) =f$$
+          $$B: \mathbb{R}^{m \times n \times h} \rightarrow \mathbb{R}^{m \times n \times c}, \text{s.t. } \; u \approx B(f) \;$$
         </p>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          For each frequency $k$ we obtain a symbol matrix $A_k \in \mathbb{C}^{c_{out} \times c_{in}}$ and thus the convolution becomes a block diagonal operator. With that, the SVD can now be computed from each matrix $A_k$ independently as
-          $
-            A_k = U_k \Sigma_k V^*_k,
-          $
-          where $U_k, V_k^*$ are unitary matrices containing the singular vectors and $\Sigma_k$ is diagonal with singular values as entries.
+          Where $m$ and $n$ are the input/output feature map dimensions and $c$ and $h$ the number of in- and output channels respectively. 
+        </p>
+
+        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
+          <div class="space-y-3 min-w-0">
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/kernel-1.png"
+                alt="method_image0"
+                loading="lazy"
+                class="w-full max-w-xs h-auto object-contain"
+              >
+            </figure>
+            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Data-feature relations on resolution level $\ell$ followed by transfer to coarser resolution $\ell +1$</sub>
+          </div>
+
+        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+          Besides the structural analogy in MG the operations $A,B$ and $f$ are given and the solution $u$ is sought. On the other hand in deep learning $f$ and $u$ are given, and we want to learn $A$ and $B$. The transfer operators are pooling operators, where the $R_{\ell}^{\ell +1}$ operates on the data domain and $\Pi_{\ell}^{\ell+1}$ operators on the feature domain. 
         </p>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          To that end the SVD by LFA can be viewed as a two-staged diagonalization
-          <br>1. (Block-) Diagonalization by Fourier transform
-          <br>2. Diagonalization of the block-diagonal matrix by SVD
-          <br><br>
-          This process based on local Fourier analysis is summarized in the following algorithm.
+          These mappings can be used to construct iterative schemes, i.e., residual blocks.
         </p>
 
-        <div class="min-w-0 break-words [overflow-wrap:anywhere] whitespace-pre-wrap text-sm leading-relaxed">
-        $\mathbf{Algorithm\;\operatorname{SVD\;by\;LFA} (A, m, n)}$
-        $\operatorname{Initialize}$: $X = \{0, \frac{1}{n}, \frac{2}{n}, \ldots, \frac{n-1}{n}\}$, ${Y = \{0, \frac{1}{m}, \frac{2}{m}, \ldots, \frac{m-1}{m}}\}$
-        ${K = X \times Y}$
-        $\mathtt{1:}$ for $k \in K$ do: $\triangleright$ $\mathcal{O}(m\cdot n)$
-        $\mathtt{2:}$ $A_k = \sum_{\delta \in \mathcal{N}} M_A^{(\delta)} \cdot e^{2 \pi \mathtt{i} \langle k, x \rangle}$ $\triangleright$ $\mathcal{O}(1)$
-        $\mathtt{3:}$ $U_k, \Sigma_k, V_k^* = \operatorname{SVD}(A_k)$ $\triangleright$ $\mathcal{O}(c^3)$
-        $\mathtt{4:}$ end for
-        $\mathtt{5:}$ Collect all $U_k, V_k, U_k^*$ to obtain full SVD $A = U\Sigma V^*$
-        </div>
+        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
+          <div class="space-y-3 min-w-0">
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/kernel-1.png"
+                alt="method_image0"
+                loading="lazy"
+                class="w-full max-w-xs h-auto object-contain"
+              >
+            </figure>
+            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Weight sharing in $\text{ResNet}^4$ and $\text{MgNet}^5$; left: ResNet-blocks, no weight sharing; middle: MgNet-blocks shared $A_\ell$; right: MgNet-blocks shared layers $A_\ell$ and $B_\ell$.</sub>
+          </div>
+
+          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+            By reusing the operators $A$ and or $A$ and $B$ a significant reduction of weights with marginal loss in accuracy can be achieved, However the weight count scales quadratically with respect to the number of channels as $A$ and $B$ are convolutions with a $k^2$ of size $c \times h \times k^2$. 
+            Due to their local action, convolutions are sparse in the resolution dimension and dense in the channel dimension as each input channel couples with each output channel.
+          </p>
+
+          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+            <div class="overflow-x-auto">
+              <table class="min-w-full border border-gray-300 text-sm">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="border px-3 py-2">Dataset</th>
+                    <th class="border px-3 py-2">Model</th>
+                    <th class="border px-3 py-2">No. of weights</th>
+                    <th class="border px-3 py-2">Acc. (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border px-3 py-2">CIFAR10</td>
+                    <td class="border px-3 py-2">ResNet18</td>
+                    <td class="border px-3 py-2">\(11{,}175k\)</td>
+                    <td class="border px-3 py-2">\(\mathbf{96.26}\)</td>
+                  </tr>
+                  <tr>
+                    <td class="border px-3 py-2"></td>
+                    <td class="border px-3 py-2">\(\text{MgNet}^{A}\)</td>
+                    <td class="border px-3 py-2">\(4{,}115k\)</td>
+                    <td class="border px-3 py-2">\(96.02\)</td>
+                  </tr>
+                  <tr>
+                    <td class="border px-3 py-2"></td>
+                    <td class="border px-3 py-2">\(\text{MgNet}^{AB}\)</td>
+                    <td class="border px-3 py-2">\(2{,}751k\)</td>
+                    <td class="border px-3 py-2">\(96.00\)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </p>
+
+          <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">
+           Effect of sharing the operator $A$ ($\text{MgNet}^A$) or sharing both $A$ and $B$  ($\text{MgNet}^{AB}$) on the weight count and accuracy.
+          </sub>
+
+      </section>
+
+
+      <!-- Smoothing in Channels -->
+      <section id="method" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto min-w-0 break-words [overflow-wrap:anywhere]">
+        <h2 class="text-2xl font-semibold">Smoothing in Channels ($\mathtt{Sic}$)</h2>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Consequently, the overall complexity to compute the SVD by LFA requires only a complexity $\mathcal{O}(n^2 c^3)$, in the case of a square input.
+          To achieve sparsity in the channel dimension we construct a hierarchical MG structure build from grouped convolutions. The number of channels is successively reduced until fully coupled convolutions are reasonable, which restore channel interaction and ensuring information exchange. On each in channel level: smoothing with shared weights ($\mathtt{Sic}$). Fully coupled convolutions on the coarsest in channel levels correspond to direct solving in MG. One smoothing in channel hierarchy replaces one MgNet-block.
         </p>
+
+        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
+          <div class="space-y-3 min-w-0">
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/kernel-1.png"
+                alt="method_image0"
+                loading="lazy"
+                class="w-full max-w-xs h-auto object-contain"
+              >
+            </figure>
+            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center"><p>
+              \(\mathtt{SIC}\)-block on one resolution level with \(\kappa = 2\) channel levels.
+              The convolutions \(\widehat{A}\) and \(\widehat{B}\) are in groups of size \(4\),
+              indicated by different colors. On each level, \(\widehat{A}\) and \(\widehat{B}\)
+              are shared between pre-smoothing (left leg) and post-smoothing (right leg), respectively.
+              Operators on the second, coarser level are different from the first level, but also shared.
+              The transfer operators \(\widehat{\Pi}\) and \(\widehat{R}\) halve the number of channels,
+              and the prolongation mapping \(\widehat{P}\) doubles the number of channels.
+            </p></sub>
+          </div>
+
+        
       </section>
 
       
@@ -322,24 +368,25 @@
           <!-- Explanatory text -->
           <div class="space-y-3 mb-4 min-[1360px]:mb-0 min-[1360px]:w-1/3">
               <h3 class="font-semibold text-lg">
-                Execution runtime
+                
               </h3>
               <p class="text-sm leading-relaxed">
-                Besides the analysis of the computational complexity we study the execution runtime in seconds ($s$) for different input sizes $n$. The number of channels is fixed to $16$ for in- and output channels.
-
-                We begin by comparing the runtimes of the explicit computation and the Fourier-based computations in Figure 3. For the computation of the explicit SVD we observe that the runtime grows rapidly with increasing input size. The maximum tractable size we were able to decompose was an input of $64 \times 64$. The computation of the corresponding $\approx 65$ thousand singular values took around 14 hours. On the other hand, the SVDs by Fourier-based approaches scale better. At $n=64$ the computation of $\approx 65$ thousand singular values takes only $\approx 0.1$ seconds. For very small input sizes, i.e., $n=4$, the FFT-based approach is slightly faster. When increasing the input dimension, our LFA-based approach becomes dominant. For example for an input of size $512 \times 512$ our LFA-based approach is about $14.5 \%$ faster. Furthermore, we observe, that Fourier-based approaches are scalable to very large input dimensions, as illustrated in Figure 3(b). 
-
-                As the input size increases, our LFA-based approach scales better than the FFT-based approach. For example at $n = 2^{14}$, which corresponds to the computation of $4$ billion singular values. With the FFT-based approach the compuation of $4$ billion singular values takes approximatively $3$ hours, with our LFA-based approach we obtain the same singular values in approximatevly $2$ hours. This corresponds to an improvement of $30.6\%$.
+                In order to improve the accuracy-weight trade-off we perform a hyperparameter studies regarding the group size ($g_s$) in grouped convolutions as well as the number of fully coupled channels ($c_K$) on the coarsest in channel level. In order to utilize the freed-up weight capacity induced by grouped convolutions we use a channel scaling parameter $\lambda$ to multiplicatively adapt the number of channels. 
+                <br><br>
+                For different models trained on CIFAR10 we make the following observations:
+                <br><br>
+                - ResNet18 achieves a high classification accuracy, but requires a lot of weights. A reduction in weight count yields in a reduction in accuracy. 
+                <br>  - $\text{MgNet}^{AB}$ achieves similar accuracy as ResNet18 but with way less weights. 
+                <br>  - MgNet with a reduced weight count induced by grouped convolutions suffers from a drastic reduction of accuracy 
+                <br>  - MGIC achieves an improved accuracy-weight trade-off compared to MgNet with a hierarchical structure in the channel dimension
+                <br>  - Our MGiAD models achieve comparable accuracy to MgNet and ResNet with a significant reduction in the weight count. They also achieve a higher accuracy compared to MGIC with the same number of weights. 
               </p>
           </div>
       
           <!-- Chart -->
           <div class="flex-1 overflow-hidden">
               <img src="./assets/images/runtime-lfa_vs_fft-xlog-1.png" alt="table1" class="chart-image w-full border rounded-md" />
-              <sub class="text-xs text-gray-500 mt-1 justify-center items-center">Figure 3(a), Runtimes to compute SVD for input sizes $n \in \{4,8,16, \ldots, 512\}$ comparing the explixit computation and FFT-based computations. The number of channels is fixed to $16$ for input and output channel dimension respectively. Both axes are log-scaled.
-              </sub><br><br>
-              <img src="./assets/images/runtime-lfa_vs_fft-xlog-2.png" alt="table1" class="chart-image w-full border rounded-md" />
-              <sub class="text-xs text-gray-500 mt-1 justify-center items-center">Figure 3(b), Runtimes to compute the SVD for inputs with $n \in \{2^i | i \in 8, 10, \ldots, 14\}$.  The number if channels is fixed to $16$ and the $x$-axis is log-scaled.
+              <sub class="text-xs text-gray-500 mt-1 justify-center items-center">Accuarcy-weight trade-off on CIFAR-10 for different ResNet, MgNet, MGIC and MGiaD models. For MGiaD the group size $g_s \in\{4, 8\}$ is fix and the number of channels $c_K$ varies. An optimal model lies in the upper left corner.
               </sub>
           </div>
           </div>
@@ -351,35 +398,98 @@
               <div
                   class="space-y-3 mb-4 min-[1360px]:mb-0 min-[1360px]:w-1/3">
                   <h3 class="font-semibold text-lg">
-                    Effect of boundary conditions
+                     
                   </h3>
                   <p>
-                    In order to enable diagonalization in the Fourier-domain, we assumed periodic boundary conditions. However, in CNNs, typically Dirichelt boundary conditions, i.e., zero padding, is applied. To this end, we studied the effect of boundary conditions on the singular values in Figure 4. 
-                    
-                    Figure 4 "Effect on Dirichlet and periodic boundary conditions on the Singular values for input sizes in $n$ 
-                    
-                    For small $n$ the boundary effects dominate, as the singular values differ noticeably. Nevertheless, as the input dimension increases, the influence becomes negligible and consequently, the computation by LFA remains accurate for large input feature maps in practical applications. 
+                    These results generalize to bigger problems. Two key observations we make is that a small group sizes results in a low weight count and that on the other hand a sufficient big $c_K$ is crucial for a high accuracy. 
                   </p>
               </div>
                   <!-- Chart -->
                   <div class="flex-1 overflow-hidden">
-                    <img src="./assets/images/boundary_cond.png" alt="table2" class="chart-image w-full border rounded-md"/>
-                    <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Figure 4, Effect on Dirichlet and periodic boundary conditions on the Singular values for input sizes in $n$ </sub>
+                    <p><div class="overflow-x-auto">
+                      <table class="min-w-full border border-gray-300 text-sm text-left">
+                        <thead class="bg-gray-100">
+                          <tr>
+                            <th class="border border-gray-300 px-3 py-2">Dataset</th>
+                            <th class="border border-gray-300 px-3 py-2">Model</th>
+                            <th class="border border-gray-300 px-3 py-2">No. of weights</th>
+                            <th class="border border-gray-300 px-3 py-2">Acc. (%)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2">CIFAR100</td>
+                            <td class="border border-gray-300 px-3 py-2">ResNet18</td>
+                            <td class="border border-gray-300 px-3 py-2">\(11,\!220k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(75.42\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MgNet}^{AB}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(2,\!774k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(74.42\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{1,64}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(1,\!384k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(72.53\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{3,64}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(4,\!822k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(\mathbf{75.85}\)</td>
+                          </tr>
+                    
+                          <tr class="bg-gray-50">
+                            <td class="border border-gray-300 px-3 py-2">ImageNet</td>
+                            <td class="border border-gray-300 px-3 py-2">ResNet18</td>
+                            <td class="border border-gray-300 px-3 py-2">\(11,\!690k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(71.80\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MgNet}^{AB}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(3,\!013k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(67.38\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{1,64}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(1,\!625k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(66.38\)</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-gray-300 px-3 py-2"></td>
+                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{3,64}\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(5,\!544k\)</td>
+                            <td class="border border-gray-300 px-3 py-2">\(\mathbf{74.39}\)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div></p>
+                    <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Accuracy of $\text{MGiaD}_{\lambda,g_s}$ compared to ResNet18 and corresponding MgNet.  </sub>
                 </div>
               </div>
 
-        <!-- ─────────────────────────────────── -->
-        <div
-            class="flex flex-col min-[1360px]:flex-row min-[1360px]:items-start min-[1360px]:gap-8">
-            <!-- Explanatory text -->
-            <div
-                class="space-y-3 mb-4 min-[1360px]:mb-0 min-[1360px]:w-1/3">
-                <h3 class="font-semibold text-lg">
-                  Memory layout
-                </h3>
-                <p>Additionally, in our experiments we observed, that our LFA-based implementation yields an memory layout, which allows for a faster computation of the subsequent SVD by a standard routine such as $\mathtt{NumPy}$.</p>
-            </div>
-        </div>
+      </section>
+
+      <!-- References -->
+      <section id="resources" class="space-y-6 px-6 py-8 lg:max-w-6xl lg:mx-auto">
+        <h2 class="text-2xl font-semibold">References</h2>
+        <p>
+          $^1$ M. Eliasof, J. Ephrath, L. Ruthotto, and E. Treister, “Mgic:  Multigrid-in-channels neural network A. architectures,” SIAM J., Sci. Comput., 2023
+          <br><br>
+          $^2$ Shai Shalev-Shwartz and Shai Ben-David. Understanding machine learning: from theory to algorithms. Cambridge University Press, 2014
+          <br><br>
+          $^3$ U. Trottenberg, C. W. Oosterlee, and A. Schuller, Multigrid. Elsevier, 2000
+          <br><br>
+          $^4$ K. He, X. Zhang, S. Ren, and J. Sun. Deep Residual Learning for Image Recognition. IEEE Conference on Computer Vision and Pattern
+          Recognition (CVPR), 2016
+          <br><br>
+          $^5$ J. He and J. Xu, “Mgnet: A unified framework of multigrid and convolutional neural network,” Science china mathematics, 2019
+        </p>
       </section>
 
       <!-- RESOURCES -->
@@ -440,39 +550,10 @@
               </a>
             </p>
           </div>
-          
-          <!-- Bmftr -->
-          <div class="flex flex-col items-center" style="width: 100px;">
-            <a href="https://www.bundesregierung.de/breg-en/federal-government/ministries/federal-ministry-of-research-technology-and-space" target="_blank" rel="noopener noreferrer">
-              <img
-                src="./assets/images/bmftr_en.png"
-                alt="bmftr Logo"
-                loading="lazy"
-                class="w-full h-auto"
-              >
-            </a>
-            <p class="mt-2 text-sm text-gray-600 text-center">
-              <a
-                href="https://www.bundesregierung.de/breg-en/federal-government/ministries/federal-ministry-of-research-technology-and-space"
-                class="text-blue-600 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                BMFTR
-              </a>
-            </p>
-          </div>
         </div>
-        <p>* This work is partially supported by the German Federal Ministry for Eco-
-          nomic Affairs and Climate Action, within the project “KI Delta Learning”
-          (grant no. 19A19013Q) and partially supported by the German Federal Ministry of Research and Technology and Space.
-          <br><br>∗∗ M.R. acknowledges support by the German Federal Ministry of Education
-          and Research within the junior research group project “UnrEAL” (grant no.
-          01IS22069).
-          <br><br>
-          ∗∗∗ The contribution of K.K. is partially funded by the European Union’s
-          HORIZON MSCA Doctoral Networks programme project AQTIVATE (grant
-          no. 101072344)</p>
+        <p>
+          This work is supported by the German Federal Ministry for Economic Affairs and Climate Action, within the project “KI Delta Learning”, grant no. 19A19013Q.
+        </p>
       </section>
 
       <!-- CITATION (bottom) -->
@@ -486,14 +567,14 @@
                       bg-gray-100 rounded-lg p-3
                       text-[0.70rem] leading-5 font-mono
                       text-gray-700 select-all">
-                      @inproceedings{vanBetteray2025LFA,  
-                        author = {Antonia van Betteray and Matthias Rottmann and Karsten Kahl},  
-                        title = {LFA Applied to CNNs: Efficient Singular Value Decomposition of Convolutional Mappings by Local Fourier Analysis},  
-                        booktitle = {Frontiers in Artificial Intelligence and Applications, Volume 413: ECAI 2025},  
-                        pages = {90--97},  
-                        year = {2025},  
-                        doi = {10.3233/FAIA250793},  
-                        publisher = {IOS Press} }
+                      @InProceedings{van_Betteray_2023_ICCV,
+                        author    = {van Betteray, Antonia and Rottmann, Matthias and Kahl, Karsten},
+                        title     = {MGiaD: Multigrid in all Dimensions. Efficiency and Robustness by Weight Sharing and Coarsening in Resolution and Channel Dimensions},
+                        booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops},
+                        month     = {October},
+                        year      = {2023},
+                        pages     = {1292-1301}
+                    }
           </pre>
 
           <!-- copy‑to‑clipboard button -->
