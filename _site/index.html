@@ -46,8 +46,7 @@
       <div>
         <h3 class="font-semibold mb-1">Paper Links</h3>
         <ul class="list-disc list-inside space-y-1">
-          <li><a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250793" class="text-blue-600 hover:underline">Paper</a></li>
-          <li><a href="https://github.com/vanbetteray/conv_svd_by_lfa" class="text-blue-600 hover:underline">GitHub Code</a></li>
+          <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
         </ul>
       </div>
     </div>
@@ -75,8 +74,7 @@
       <hr class="my-6">
       <h3 class="font-semibold mb-2 text-sm">Paper Links</h3>
       <ul class="list-disc list-inside space-y-1 text-sm leading-relaxed mb-6">
-        <li><a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250793" class="text-blue-600 hover:underline">Paper</a></li>
-          <li><a href="https://github.com/vanbetteray/conv_svd_by_lfa" class="text-blue-600 hover:underline">GitHub Code</a></li>
+        <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
       </ul>
       <hr class="my-6">
     </aside>
@@ -138,7 +136,7 @@
         <div class="flex flex-wrap justify-center gap-3 mt-6">
 
           <!-- Paper / Document icon -->
-          <a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250793"
+          <a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf"
             class="inline-flex items-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
             <!-- Heroicons outline: DocumentText -->
             <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -152,31 +150,12 @@
             </svg>
             Paper
           </a>
-
-          <!-- GitHub -->
-          <a href="https://github.com/vanbetteray/conv_svd_by_lfa"
-            class="inline-flex items-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
-            <!-- GitHub Octicon: mark-github -->
-            <svg class="w-5 h-5 mr-2" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd"
-                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                      0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                      -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                      .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
-                      -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
-                      .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                      .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
-                      0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
-              </path>
-            </svg>
-            GitHub Code
-          </a>
         </div>
 
 
         <!-- Title Images Row (unchanged) -->
         <div class="flex flex-wrap justify-center gap-2 mt-6">
-          <img src="./assets/images/title.png"  alt="Title image 1"
+          <img src="./assets/images/title-image.png"  alt="Title image 1"
               class="h-64 w-auto max-w-[100%] md:max-w-none rounded-lg shadow-sm">
         </div>
       </header>
@@ -210,7 +189,7 @@
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/kernel-1.png"
+                src="./assets/images/resnetblock-simple-1.png"
                 alt="method_image0"
                 loading="lazy"
                 class="w-full max-w-xs h-auto object-contain"
@@ -227,11 +206,8 @@
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
           Since we deal with non-linear problems in deep learning, an initial guess for the solution on the coarser resolution is required, given by $u^{\ell +1} = \Pi_\ell^{\ell +1}$. 
         </p>
-      </section>
-
-
-      <!-- Multigrid in CNNs -->
-      <section id="method" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto min-w-0 break-words [overflow-wrap:anywhere]">
+        
+        <br>
         <h2 class="text-2xl font-semibold">Multigrid in CNNs</h2>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
@@ -248,10 +224,10 @@
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/kernel-1.png"
+                src="./assets/images/data_feature_mapping-1.png"
                 alt="method_image0"
                 loading="lazy"
-                class="w-full max-w-xs h-auto object-contain"
+                class="w-full max-w-lg h-auto object-contain"
               >
             </figure>
             <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Data-feature relations on resolution level $\ell$ followed by transfer to coarser resolution $\ell +1$</sub>
@@ -269,10 +245,10 @@
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/kernel-1.png"
-                alt="method_image0"
+                src="./assets/images/resnet_mgnetblocks-2.png"
+                alt="method_image1"
                 loading="lazy"
-                class="w-full max-w-xs h-auto object-contain"
+                class="w-full max-w-lg h-auto object-contain"
               >
             </figure>
             <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Weight sharing in $\text{ResNet}^4$ and $\text{MgNet}^5$; left: ResNet-blocks, no weight sharing; middle: MgNet-blocks shared $A_\ell$; right: MgNet-blocks shared layers $A_\ell$ and $B_\ell$.</sub>
@@ -322,11 +298,7 @@
            Effect of sharing the operator $A$ ($\text{MgNet}^A$) or sharing both $A$ and $B$  ($\text{MgNet}^{AB}$) on the weight count and accuracy.
           </sub>
 
-      </section>
-
-
-      <!-- Smoothing in Channels -->
-      <section id="method" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto min-w-0 break-words [overflow-wrap:anywhere]">
+        <br>
         <h2 class="text-2xl font-semibold">Smoothing in Channels ($\mathtt{Sic}$)</h2>
 
         <p class="min-w-0 break-words [overflow-wrap:anywhere]">
@@ -337,10 +309,10 @@
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/kernel-1.png"
-                alt="method_image0"
+                src="./assets/images/sic-1.png"
+                alt="method_image2"
                 loading="lazy"
-                class="w-full max-w-xs h-auto object-contain"
+                class="w-full max-w-6xl h-auto object-contain"
               >
             </figure>
             <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center"><p>
@@ -385,7 +357,7 @@
       
           <!-- Chart -->
           <div class="flex-1 overflow-hidden">
-              <img src="./assets/images/runtime-lfa_vs_fft-xlog-1.png" alt="table1" class="chart-image w-full border rounded-md" />
+              <img src="./assets/images/cifar10-results-1.png" alt="table1" class="chart-image w-full border rounded-md" />
               <sub class="text-xs text-gray-500 mt-1 justify-center items-center">Accuarcy-weight trade-off on CIFAR-10 for different ResNet, MgNet, MGIC and MGiaD models. For MGiaD the group size $g_s \in\{4, 8\}$ is fix and the number of channels $c_K$ varies. An optimal model lies in the upper left corner.
               </sub>
           </div>
@@ -496,8 +468,7 @@
       <section id="resources" class="space-y-6 px-6 py-8 lg:max-w-6xl lg:mx-auto">
         <h2 class="text-2xl font-semibold">Resources & Links</h2>
         <ul class="list-disc list-inside space-y-2">
-          <li><a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250793" class="text-blue-600 hover:underline">Paper</a></li>
-          <li><a href="https://github.com/vanbetteray/conv_svd_by_lfa" class="text-blue-600 hover:underline">GitHub</a></li>
+          <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
         </ul>
       </section>
 
