@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MGiaD – Project Page</title>
+  <title>Transferring styles for reduced texture bias – Project Page</title>
   <link rel="icon" type="image/png" href="./assets/images/Browser_Icon.png" />
   <!-- Tailwind (via CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,10 +34,7 @@
     <div class="px-4 pb-5 text-sm space-y-6 leading-relaxed">
       <nav class="space-y-1">
         <a href="#abstract"   class="block hover:underline text-gray-700">Abstract</a>
-        <a href="#method"     class="block hover:underline text-gray-700">Method</a>
-        <a href="#results"    class="block hover:underline text-gray-700">Results</a>
-        <a href="#resources"  class="block hover:underline text-gray-700">Resources</a>
-        <a href="#acks"       class="block hover:underline text-gray-700">Acknowledgments</a>
+        <a href="#method"     class="block hover:underline text-gray-700">Key Takeaways</a>
         <a href="#citation"   class="block hover:underline text-gray-700">Citation</a>
         <a href="#contact"    class="block hover:underline text-gray-700">Contact</a>
       </nav>
@@ -46,7 +43,10 @@
       <div>
         <h3 class="font-semibold mb-1">Paper Links</h3>
         <ul class="list-disc list-inside space-y-1">
-          <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
+          <li><a href="https://ebooks.iospress.nl/volumearticle/75779?_gl=1*1cvazm4*_up*MQ..*_ga*MTk4MDMyMTg5Ni4xNzY0Njg5MTA4*_ga_6N3Q0141SM*czE3NjQ2ODkxMDgkbzEkZzEkdDE3NjQ2ODkxMjkkajM5JGwwJGgw"  class="text-blue-600 hover:underline">Paper</a></li>
+          <li><a href="https://github.com/benhamscher/transferring-styles-for-reduced-texture-bias-and-improved-robustness-in-semantic-segmentation/tree/main" class="text-blue-600 hover:underline">GitHub</a></li>
+          <li><a href="https://arxiv.org/abs/2503.12453" class="text-blue-600 hover:underline">Shape bias in semantic segmentation</a></li>
+          <li><a href="https://github.com/eheinert/reducing-texture-bias-of-dnns-via-eed/" class="text-blue-600 hover:underline">EED diffusion</a></li>
         </ul>
       </div>
     </div>
@@ -63,10 +63,7 @@
       <h2 class="text-xl font-bold mb-4">Navigation</h2>
       <nav class="space-y-2 mb-6 text-sm leading-relaxed">
         <a href="#abstract"   class="block hover:underline text-gray-700">Abstract</a>
-        <a href="#method"     class="block hover:underline text-gray-700">Method</a>
-        <a href="#results"    class="block hover:underline text-gray-700">Results</a>
-        <a href="#resources"  class="block hover:underline text-gray-700">Resources</a>
-        <a href="#acks"       class="block hover:underline text-gray-700">Acknowledgments</a>
+        <a href="#method"     class="block hover:underline text-gray-700">Key Takeaways</a>
         <a href="#citation"   class="block hover:underline text-gray-700">Citation</a>
         <a href="#contact"    class="block hover:underline text-gray-700">Contact</a>
       </nav>
@@ -74,7 +71,10 @@
       <hr class="my-6">
       <h3 class="font-semibold mb-2 text-sm">Paper Links</h3>
       <ul class="list-disc list-inside space-y-1 text-sm leading-relaxed mb-6">
-        <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
+        <li><a href="https://ebooks.iospress.nl/volumearticle/75779?_gl=1*1cvazm4*_up*MQ..*_ga*MTk4MDMyMTg5Ni4xNzY0Njg5MTA4*_ga_6N3Q0141SM*czE3NjQ2ODkxMDgkbzEkZzEkdDE3NjQ2ODkxMjkkajM5JGwwJGgw"  class="text-blue-600 hover:underline">Paper</a></li>
+          <li><a href="https://github.com/benhamscher/transferring-styles-for-reduced-texture-bias-and-improved-robustness-in-semantic-segmentation/tree/main" class="text-blue-600 hover:underline">GitHub</a></li>
+          <li><a href="https://arxiv.org/abs/2503.12453" class="text-blue-600 hover:underline">Shape bias in semantic segmentation</a></li>
+          <li><a href="https://github.com/eheinert/reducing-texture-bias-of-dnns-via-eed/" class="text-blue-600 hover:underline">EED diffusion</a></li>
       </ul>
       <hr class="my-6">
     </aside>
@@ -85,30 +85,37 @@
       <!-- HERO -->
       <header class="text-center mb-12">
         <h1 class="text-4xl font-extrabold leading-tight">
-          MGiaD: Multigrid in all dimensions - Efficiency and robustness by weight sharing and coarsening in resolution and
-          channel dimensions
+          Transferring styles for reduced texture bias and improved robustness in semantic segmentation networks
         </h1>
 
         <!-- AUTHORS -->
         <p class="text-sm text-gray-500 mt-3">
-          <a href="mailto:vanbetteray[at]uni-wuppertal.de"
+          <a href="mailto:ben.hamscher[at]hhu.de"
             class="text-blue-600 hover:underline" target="_blank"
-            rel="noopener noreferrer">Antonia van Betteray</a><sup>2</sup> •
-            <a href="https://osvia.github.io/team.html"
-              class="text-blue-600 hover:underline" target="_blank"
-              rel="noopener noreferrer">Matthias Rottmann</a><sup>2</sup> •
-          <a href="mailto:kkahl[at]uni-wuppertal.de"
+            rel="noopener noreferrer">Ben Hamscher</a><sup>1</sup> •
+          <a href="mailto:edgar.heinert[at]uni-osnabrueck.de"
             class="text-blue-600 hover:underline" target="_blank"
-            rel="noopener noreferrer">Karsten Kahl</a><sup>1</sup> 
+            rel="noopener noreferrer">Edgar Heinert</a><sup>2,3</sup> •
+          <a href="mailto:annika.muetze[at]uni-osnabrueck.de"
+            class="text-blue-600 hover:underline" target="_blank"
+            rel="noopener noreferrer">Annika Mütze</a><sup>2,3</sup> •
+          <a href="mailto:kira.maag[at]hhu.de"
+            class="text-blue-600 hover:underline" target="_blank"
+            rel="noopener noreferrer">Kira Maag</a><sup>1</sup> •
+          <a href="https://osvia.github.io/team.html"
+            class="text-blue-600 hover:underline" target="_blank"
+            rel="noopener noreferrer">Matthias Rottmann</a><sup>2,3</sup>
         </p>
 
         <!-- AFFILIATION FOOTNOTE -->
         <p class="text-xs text-gray-500 mt-1">
-          <sup>1</sup> Applied Computer Science Group, University of Wuppertal, Wuppertal, Germany
+          <sup>1</sup> Department of Computer Science Heinrich-Heine-University Dusseldorf  Dusseldorf, Germany 
           <br>
-          <sup>2</sup> Computer Vision and Robust AI Lab Osnabrueck University - Institute of Computer Science
+          <sup>2</sup> Institute of Computer Science, Osnabrück University, Germany
+          <br>
+          <sup>3</sup>  Department of Mathematics University of Wuppertal Wuppertal, Germany
           <br><br>
-          Workshop on Resource Efficient Deep Learning for Computer Vision, ICCV Workshop, 2023
+          European Conference on Artificial Intelligence (ECAI) 2025 · 23. Okt. 2025
         </p>
 
         <!-- LOGO STRIP -->
@@ -118,14 +125,19 @@
             <img src="./assets/images/KeyVisual_Dark.png" alt="OSVIA Lab Logo" class="h-full w-auto" loading="lazy">
           </a>
 
-          <!-- University of Wuppertal Logo (example) -->
-          <a href="https://www.uni-wuppertal.de/" target="_blank" rel="noopener noreferrer" class="block h-10">
-            <img src="./assets/images/BUW_Logo.jpg" alt="University of Wuppertal Logo" class="h-full w-auto" loading="lazy">
+          <!-- HHU -->
+          <a href="https://www.cs.hhu.de/" target="_blank" rel="noopener noreferrer" class="block h-10">
+            <img src="./assets/images/hhu_logo.png" alt="University of Wuppertal Logo" class="h-full w-auto" loading="lazy">
           </a>
 
           <!-- University of Osnabrück -->
           <a href="https://www.uni-osnabrueck.de/en" target="_blank" rel="noopener noreferrer" class="block h-10">
             <img src="./assets/images/logo_osnabrück.jpg" alt="University of Osnabrück" class="h-full w-auto" loading="lazy">
+          </a>
+
+          <!-- University of Wuppertal Logo (example) -->
+          <a href="https://www.uni-wuppertal.de/" target="_blank" rel="noopener noreferrer" class="block h-10">
+            <img src="./assets/images/BUW_Logo.jpg" alt="University of Wuppertal Logo" class="h-full w-auto" loading="lazy">
           </a>
 
           <!-- Add additional logos here (duplicate & adapt) -->
@@ -136,7 +148,7 @@
         <div class="flex flex-wrap justify-center gap-3 mt-6">
 
           <!-- Paper / Document icon -->
-          <a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf"
+          <a href="https://ebooks.iospress.nl/volumearticle/75779?_gl=1*1cvazm4*_up*MQ..*_ga*MTk4MDMyMTg5Ni4xNzY0Njg5MTA4*_ga_6N3Q0141SM*czE3NjQ2ODkxMDgkbzEkZzEkdDE3NjQ2ODkxMjkkajM5JGwwJGgw"
             class="inline-flex items-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
             <!-- Heroicons outline: DocumentText -->
             <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -150,13 +162,42 @@
             </svg>
             Paper
           </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/benhamscher/transferring-styles-for-reduced-texture-bias-and-improved-robustness-in-semantic-segmentation/tree/main"
+            class="inline-flex items-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
+            <!-- GitHub Octicon: mark-github -->
+            <svg class="w-5 h-5 mr-2" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                      0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                      -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                      .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+                      -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+                      .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                      .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+                      0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
+              </path>
+            </svg>
+            GitHub Code
+          </a>
         </div>
 
 
-        <!-- Title Images Row (unchanged) -->
-        <div class="flex flex-wrap justify-center gap-2 mt-6">
-          <img src="./assets/images/title-image.png"  alt="Title image 1"
-              class="h-64 w-auto max-w-[100%] md:max-w-none rounded-lg shadow-sm">
+        <!-- Title Images Row -->
+        <br>
+        <div class="mt-2 grid grid-cols-2 md:grid-cols-4 gap-1 max-w-lg mx-auto">
+          <img src="./assets/images/original.png" alt="Image 1" 
+               class="w-full h-24 object-cover rounded-sm">
+          
+          <img src="./assets/images/label.png" alt="Image 2" 
+               class="w-full h-24 object-cover rounded-sm">
+          
+          <img src="./assets/images/full_style_transfer.png" alt="Image 3" 
+               class="w-full h-24 object-cover rounded-sm">
+          
+          <img src="./assets/images/region_style_transfer.png" alt="Image 4" 
+               class="w-full h-24 object-cover rounded-sm">
         </div>
       </header>
       <!-- /HERO -->
@@ -166,309 +207,132 @@
       <section id="abstract" class="space-y-4 lg:max-w-6xl  lg:mx-auto">
         <h2 class="text-2xl font-semibold">Abstract</h2>
         <p>
-          Deep convolutional neural networks (CNNs) for image classification are made up of 10–100 million learnable parameters, i.e. weights. Despite their high classification accuracy these networks are heavily overparameterized. Thus, a reduction in weight count is desirable, however it may induce an undesirable bias. This trade-off is referred to as “bias-complexity trade-off”, which constitutes a fundamental problem of machine $\text{learning}^2$. We address this problem by introducing a CNN architecture that achieves a more favorable bias-complexity trade-off, in terms of an accuracy-weight trade-off, by exploiting $\text{multigrid}^3$ inspired ideas. Similar to state-of-the-art architectures, its weight count scales linear in the resolution dimensions and substantial reductions are achieved by appropriate weight sharing. A hierarchical structure w.r.t.the channel dimensions facilitates linear scaling of the weight count. In combination, we obtain an architecture whose number of weights scales only linearly in all relevant dimensions, i.e., the input resolution and number of available channels. We introduce an architecture that establishes multigrid structures in all relevant dimensions, contributing a drastically improved accuracy-parameter trade-off. Our experiments show that this structured reduction in weight count reduces overparameterization and additionally improves performance over state-of-the-art ResNet architectures on typical image classification benchmarks.
+          <b>Making Semantic Segmentation Less Texture-Biased and Way More Robust</b>
+          <br>Deep neural networks often lean heavily on textures instead of shapes. That shortcut hurts robustness and is not how we humans perceive the world. We ask a simple question:
+          <br><br><b>Can style transfer break this habit in semantic segmentation without destroying structure?</b>
+          <br>Our answer: <b>yes.</b>
+          <br><br><b>What we do</b>
+          <br>    • Apply <b>style transfer</b> to whole images and at a local level, using randomly generated regions
+          <br>    • Preserve global structure while <b>scrambling texture</b> cues
+          <br>    • Train segmentation models to <b>rely more on shape and geometry</b>, not surface appearance
+          <br><br><b>What we find</b>
+          <br>    • Significantly <b>reduced texture bias</b>
+          <br>    • <b>Strong robustness</b> gains against Common image corruptions and adversarial attacks
+          <br>    • Works across  <b>CNN and Transformer</b> models and <b>Cityscapes and PASCAL</b> Context data
+          <br><br>By forcing models to look beyond texture, our method aligns model behaviour with human perception and improves generalization.
         </p>
       </section>
 
-     <!-- METHOD OVERVIEW -->
       <section id="method" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto min-w-0 break-words [overflow-wrap:anywhere]">
-        <h2 class="text-2xl font-semibold">Method Overview</h2>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          The solution $u$ of large system of (non)-linear equations $Au=f$, with $A$ the system matrix and $f$ the right-hand side, is approximated iteratively via stationary iterative schemes
-          $$ u^{(i+1)} = u^{(i)} + B(f- Au^{(i)}), \;\;\; i = 0,1, ...,$$
-          where $f - Au^{(i)}$ is called the residual. 
-        </p>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Typically $B \approx A^{-1}$ and the (unknown) error is propagated in each iteration as $$ e^{(i)} = (I - BA) e^{(i)}.$$
-          The system matrix $A$ does not change with the iteration, the operator $B$ can be changed with the iteration. 
-        </p>
-
-        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
+        <h2 class="text-2xl font-semibold">Key Takeaways</h2>
+      
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+            <br><b>1. Style transfer consistently increases shape bias</b>
+            <br>• <b>All models trained with stylized data rely more on shape and less on texture</b> than models trained on original images.
+            <br>• This holds across:
+            <br>    ◦ Different datasets (Cityscapes, PASCAL Context)
+            <br>    ◦ Different architectures (CNNs and Transformers)
+            <br>• Transformer models start with a higher shape bias, but <b>CNNs benefit the most</b> from stylization, showing gains of <b>30+ percentage points</b> in shape bias.
+          </p>
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/resnetblock-simple-1.png"
-                alt="method_image0"
-                loading="lazy"
-                class="w-full max-w-xs h-auto object-contain"
-              >
-            </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">ResNet-block</sub>
-          </div>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          The factor $(I-BA)$ structurally resembles a ResNet-block, where $A$ and $B$ are learnable convolutions. Nevertheless, the structural similar yields motivation for reusing the operators $A$ and $B$ ins ResNet-blocks. Though iterative methods are characterized by a fast decay of the error in the first iterations (smoothing), they suffer from a drastic decrease of the convergence rate. To speed up convergence, solutions from coarser resolutions are used to approximate the true solution. To that end the residual is restricted to the next coarser resolution level $\ell + 1$ as $r_{\ell + 1} = R_\ell^{\ell +1}e_{\ell}$, where the restriction operator $R_\ell^{\ell +1}$ is a pooling operation. The residual problem on the coarse grid is solved directly and with the coarse-grid solution the approximated solution on the fine grid is corrected accordingly. Recursively repeating this scheme yields a multi-grid structure.
-        </p>
-        
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Since we deal with non-linear problems in deep learning, an initial guess for the solution on the coarser resolution is required, given by $u^{\ell +1} = \Pi_\ell^{\ell +1}$. 
-        </p>
-        
-        <br>
-        <h2 class="text-2xl font-semibold">Multigrid in CNNs</h2>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          In deep learning we assume that data $f$ and features $u$ are related by (convolutional) mappings $A$ and $B$, which can be chosen as
-          $$A: \mathbb{R}^{m \times n \times c} \rightarrow \mathbb{R}^{m \times n \times h}, \text{s.t. } \; A(u) =f$$
-          $$B: \mathbb{R}^{m \times n \times h} \rightarrow \mathbb{R}^{m \times n \times c}, \text{s.t. } \; u \approx B(f) \;$$
-        </p>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Where $m$ and $n$ are the input/output feature map dimensions and $c$ and $h$ the number of in- and output channels respectively. 
-        </p>
-
-        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
-          <div class="space-y-3 min-w-0">
-            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
-              <img
-                src="./assets/images/data_feature_mapping-1.png"
-                alt="method_image0"
-                loading="lazy"
-                class="w-full max-w-lg h-auto object-contain"
-              >
-            </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Data-feature relations on resolution level $\ell$ followed by transfer to coarser resolution $\ell +1$</sub>
-          </div>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          Besides the structural analogy in MG the operations $A,B$ and $f$ are given and the solution $u$ is sought. On the other hand in deep learning $f$ and $u$ are given, and we want to learn $A$ and $B$. The transfer operators are pooling operators, where the $R_{\ell}^{\ell +1}$ operates on the data domain and $\Pi_{\ell}^{\ell+1}$ operators on the feature domain. 
-        </p>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          These mappings can be used to construct iterative schemes, i.e., residual blocks.
-        </p>
-
-        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
-          <div class="space-y-3 min-w-0">
-            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
-              <img
-                src="./assets/images/resnet_mgnetblocks-2.png"
+                src="./assets/images/shape_bias.jpg"
                 alt="method_image1"
                 loading="lazy"
-                class="w-full max-w-lg h-auto object-contain"
-              >
+                class="w-full max-w-md h-auto object-contain"
+              />
             </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Weight sharing in $\text{ResNet}^4$ and $\text{MgNet}^5$; left: ResNet-blocks, no weight sharing; middle: MgNet-blocks shared $A_\ell$; right: MgNet-blocks shared layers $A_\ell$ and $B_\ell$.</sub>
           </div>
-
+        </div>
+      
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
           <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-            By reusing the operators $A$ and or $A$ and $B$ a significant reduction of weights with marginal loss in accuracy can be achieved, However the weight count scales quadratically with respect to the number of channels as $A$ and $B$ are convolutions with a $k^2$ of size $c \times h \times k^2$. 
-            Due to their local action, convolutions are sparse in the resolution dimension and dense in the channel dimension as each input channel couples with each output channel.
+            <br><b>2. Shape bias (<a href="https://arxiv.org/abs/2503.12453"  class="text-blue-600 hover:underline">https://arxiv.org/abs/2503.12453</a>) can be precisely controlled</b>
+            <br>• By adjusting:
+            <br>    ◦ the <b>number of Voronoi regions</b> per image
+            <br>    ◦ the <b>fraction of stylized regions</b>
+            <br>• We obtain a <b>smooth trade-off</b> between:
+            <br>    ◦ preserving performance on original images (mIoU)
+            <br>    ◦ increasing shape bias
+            <br>• Partial stylization (e.g. 25%) delivers substantial shape-bias gains while <b>barely sacrificing accuracy.</b>
           </p>
-
-          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-            <div class="overflow-x-auto">
-              <table class="min-w-full border border-gray-300 text-sm">
-                <thead class="bg-gray-100">
-                  <tr>
-                    <th class="border px-3 py-2">Dataset</th>
-                    <th class="border px-3 py-2">Model</th>
-                    <th class="border px-3 py-2">No. of weights</th>
-                    <th class="border px-3 py-2">Acc. (%)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="border px-3 py-2">CIFAR10</td>
-                    <td class="border px-3 py-2">ResNet18</td>
-                    <td class="border px-3 py-2">\(11{,}175k\)</td>
-                    <td class="border px-3 py-2">\(\mathbf{96.26}\)</td>
-                  </tr>
-                  <tr>
-                    <td class="border px-3 py-2"></td>
-                    <td class="border px-3 py-2">\(\text{MgNet}^{A}\)</td>
-                    <td class="border px-3 py-2">\(4{,}115k\)</td>
-                    <td class="border px-3 py-2">\(96.02\)</td>
-                  </tr>
-                  <tr>
-                    <td class="border px-3 py-2"></td>
-                    <td class="border px-3 py-2">\(\text{MgNet}^{AB}\)</td>
-                    <td class="border px-3 py-2">\(2{,}751k\)</td>
-                    <td class="border px-3 py-2">\(96.00\)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </p>
-
-          <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">
-           Effect of sharing the operator $A$ ($\text{MgNet}^A$) or sharing both $A$ and $B$  ($\text{MgNet}^{AB}$) on the weight count and accuracy.
-          </sub>
-
-        <br>
-        <h2 class="text-2xl font-semibold">Smoothing in Channels ($\mathtt{Sic}$)</h2>
-
-        <p class="min-w-0 break-words [overflow-wrap:anywhere]">
-          To achieve sparsity in the channel dimension we construct a hierarchical MG structure build from grouped convolutions. The number of channels is successively reduced until fully coupled convolutions are reasonable, which restore channel interaction and ensuring information exchange. On each in channel level: smoothing with shared weights ($\mathtt{Sic}$). Fully coupled convolutions on the coarsest in channel levels correspond to direct solving in MG. One smoothing in channel hierarchy replaces one MgNet-block.
-        </p>
-
-        <div class="grid md:grid-cols-1 gap-x-6 gap-y-8"></div>
           <div class="space-y-3 min-w-0">
             <figure class="rounded-lg overflow-hidden flex items-center justify-center">
               <img
-                src="./assets/images/sic-1.png"
+                src="./assets/images/miou_original.jpg"
                 alt="method_image2"
                 loading="lazy"
-                class="w-full max-w-6xl h-auto object-contain"
-              >
+                class="w-full max-w-md h-auto object-contain"
+              />
             </figure>
-            <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center"><p>
-              \(\mathtt{SIC}\)-block on one resolution level with \(\kappa = 2\) channel levels.
-              The convolutions \(\widehat{A}\) and \(\widehat{B}\) are in groups of size \(4\),
-              indicated by different colors. On each level, \(\widehat{A}\) and \(\widehat{B}\)
-              are shared between pre-smoothing (left leg) and post-smoothing (right leg), respectively.
-              Operators on the second, coarser level are different from the first level, but also shared.
-              The transfer operators \(\widehat{\Pi}\) and \(\widehat{R}\) halve the number of channels,
-              and the prolongation mapping \(\widehat{P}\) doubles the number of channels.
-            </p></sub>
           </div>
-
-        
+        </div>
+      
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+            <br><b>3. Strong gains in robustness to image corruptions</b>
+            <br>• Style transfer <b>dramatically improves robustness</b> to noise, blur, and other corruptions.
+            <br>• Relative robustness nearly doubles for DeepLabV3+ CNN and increases by <b>~80%</b> for Transformer SegFormerB.
+            <br>• Partial stylization again offers a sweet spot:
+            <br>    ◦ robustness close to fully stylized models
+            <br>    ◦ accuracy close to the original baseline
+          </p>
+          <div class="space-y-3 min-w-0">
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/distortion_robustness_barplot.jpg"
+                alt="method_image3"
+                loading="lazy"
+                class="w-full max-w-md h-auto object-contain"
+              />
+            </figure>
+          </div>
+        </div>
+      
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <p class="min-w-0 break-words [overflow-wrap:anywhere]">
+            <br><b>4. Improved robustness to adversarial attacks</b>
+            <br>• Models trained with stylized images are <b>significantly harder to fool</b> with adversarial perturbations.
+            <br>• Stylized models outperform:
+            <br>    ◦ standard training
+            <br>    ◦ baselines trained on EED(<a href="https://github.com/eheinert/reducing-texture-bias-of-dnns-via-eed/"  class="text-blue-600 hover:underline">https://github.com/eheinert/reducing-texture-bias-of-dnns-via-eed/</a>) data
+            <br>• Interestingly, <b>partially stylized models</b> are often more robust than fully stylized ones.
+            <br>• Gains are consistent across:
+            <br>    ◦ untargeted and targeted attacks
+            <br>    ◦ different perturbation strengths
+          </p>
+          <div class="space-y-3 min-w-0">
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/fgsm_targeted_attack_robustness.jpg"
+                alt="method_image4"
+                loading="lazy"
+                class="w-full max-w-md h-auto object-contain"
+              />
+            </figure>
+            <figure class="rounded-lg overflow-hidden flex items-center justify-center">
+              <img
+                src="./assets/images/transferring_styles_robustheit_qualitativ.png"
+                alt="method_image5"
+                loading="lazy"
+                class="w-full max-w-md h-auto object-contain"
+              />
+            </figure>
+          </div>
+        </div>
       </section>
 
-      
-      <!-- results -->
-      
-      <section id="results" class="space-y-6 bg-gray-100 rounded-xl px-6 py-8 lg:max-w-6xl lg:mx-auto">
-          <h2 class="text-2xl font-semibold">Qualitative Results</h2>
-          <!-- ──  Captioning Quality ───────────────────────────────────── -->
-          <div
-          class="flex flex-col min-[1360px]:flex-row min-[1360px]:items-start min-[1360px]:gap-8">
-          <!-- Explanatory text -->
-          <div class="space-y-3 mb-4 min-[1360px]:mb-0 min-[1360px]:w-1/3">
-              <h3 class="font-semibold text-lg">
-                
-              </h3>
-              <p class="text-sm leading-relaxed">
-                In order to improve the accuracy-weight trade-off we perform a hyperparameter studies regarding the group size ($g_s$) in grouped convolutions as well as the number of fully coupled channels ($c_K$) on the coarsest in channel level. In order to utilize the freed-up weight capacity induced by grouped convolutions we use a channel scaling parameter $\lambda$ to multiplicatively adapt the number of channels. 
-                <br><br>
-                For different models trained on CIFAR10 we make the following observations:
-                <br><br>
-                - ResNet18 achieves a high classification accuracy, but requires a lot of weights. A reduction in weight count yields in a reduction in accuracy. 
-                <br>  - $\text{MgNet}^{AB}$ achieves similar accuracy as ResNet18 but with way less weights. 
-                <br>  - MgNet with a reduced weight count induced by grouped convolutions suffers from a drastic reduction of accuracy 
-                <br>  - MGIC achieves an improved accuracy-weight trade-off compared to MgNet with a hierarchical structure in the channel dimension
-                <br>  - Our MGiAD models achieve comparable accuracy to MgNet and ResNet with a significant reduction in the weight count. They also achieve a higher accuracy compared to MGIC with the same number of weights. 
-              </p>
-          </div>
-      
-          <!-- Chart -->
-          <div class="flex-1 overflow-hidden">
-              <img src="./assets/images/cifar10-results-1.png" alt="table1" class="chart-image w-full border rounded-md" />
-              <sub class="text-xs text-gray-500 mt-1 justify-center items-center">Accuarcy-weight trade-off on CIFAR-10 for different ResNet, MgNet, MGIC and MGiaD models. For MGiaD the group size $g_s \in\{4, 8\}$ is fix and the number of channels $c_K$ varies. An optimal model lies in the upper left corner.
-              </sub>
-          </div>
-          </div>
-      
-        <!-- ─────────────────────────────────── -->
-          <div
-              class="flex flex-col min-[1360px]:flex-row min-[1360px]:items-start min-[1360px]:gap-8">
-              <!-- Explanatory text -->
-              <div
-                  class="space-y-3 mb-4 min-[1360px]:mb-0 min-[1360px]:w-1/3">
-                  <h3 class="font-semibold text-lg">
-                     
-                  </h3>
-                  <p>
-                    These results generalize to bigger problems. Two key observations we make is that a small group sizes results in a low weight count and that on the other hand a sufficient big $c_K$ is crucial for a high accuracy. 
-                  </p>
-              </div>
-                  <!-- Chart -->
-                  <div class="flex-1 overflow-hidden">
-                    <p><div class="overflow-x-auto">
-                      <table class="min-w-full border border-gray-300 text-sm text-left">
-                        <thead class="bg-gray-100">
-                          <tr>
-                            <th class="border border-gray-300 px-3 py-2">Dataset</th>
-                            <th class="border border-gray-300 px-3 py-2">Model</th>
-                            <th class="border border-gray-300 px-3 py-2">No. of weights</th>
-                            <th class="border border-gray-300 px-3 py-2">Acc. (%)</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2">CIFAR100</td>
-                            <td class="border border-gray-300 px-3 py-2">ResNet18</td>
-                            <td class="border border-gray-300 px-3 py-2">\(11,\!220k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(75.42\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MgNet}^{AB}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(2,\!774k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(74.42\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{1,64}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(1,\!384k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(72.53\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{3,64}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(4,\!822k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(\mathbf{75.85}\)</td>
-                          </tr>
-                    
-                          <tr class="bg-gray-50">
-                            <td class="border border-gray-300 px-3 py-2">ImageNet</td>
-                            <td class="border border-gray-300 px-3 py-2">ResNet18</td>
-                            <td class="border border-gray-300 px-3 py-2">\(11,\!690k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(71.80\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MgNet}^{AB}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(3,\!013k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(67.38\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{1,64}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(1,\!625k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(66.38\)</td>
-                          </tr>
-                          <tr>
-                            <td class="border border-gray-300 px-3 py-2"></td>
-                            <td class="border border-gray-300 px-3 py-2">\(\text{MGiaD}_{3,64}\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(5,\!544k\)</td>
-                            <td class="border border-gray-300 px-3 py-2">\(\mathbf{74.39}\)</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div></p>
-                    <sub class="text-xs text-gray-500 mt-1 justify-center flex items-center">Accuracy of $\text{MGiaD}_{\lambda,g_s}$ compared to ResNet18 and corresponding MgNet.  </sub>
-                </div>
-              </div>
-
-      </section>
-
-      <!-- References -->
-      <section id="resources" class="space-y-6 px-6 py-8 lg:max-w-6xl lg:mx-auto">
-        <h2 class="text-2xl font-semibold">References</h2>
-        <p>
-          $^1$ M. Eliasof, J. Ephrath, L. Ruthotto, and E. Treister, “Mgic:  Multigrid-in-channels neural network A. architectures,” SIAM J., Sci. Comput., 2023
-          <br><br>
-          $^2$ Shai Shalev-Shwartz and Shai Ben-David. Understanding machine learning: from theory to algorithms. Cambridge University Press, 2014
-          <br><br>
-          $^3$ U. Trottenberg, C. W. Oosterlee, and A. Schuller, Multigrid. Elsevier, 2000
-          <br><br>
-          $^4$ K. He, X. Zhang, S. Ren, and J. Sun. Deep Residual Learning for Image Recognition. IEEE Conference on Computer Vision and Pattern
-          Recognition (CVPR), 2016
-          <br><br>
-          $^5$ J. He and J. Xu, “Mgnet: A unified framework of multigrid and convolutional neural network,” Science china mathematics, 2019
-        </p>
-      </section>
 
       <!-- RESOURCES -->
       <section id="resources" class="space-y-6 px-6 py-8 lg:max-w-6xl lg:mx-auto">
         <h2 class="text-2xl font-semibold">Resources & Links</h2>
         <ul class="list-disc list-inside space-y-2">
-          <li><a href="https://openaccess.thecvf.com/content/ICCV2023W/RCV/papers/van_Betteray_MGiaD_Multigrid_in_all_Dimensions._Efficiency_and_Robustness_by_Weight_ICCVW_2023_paper.pdf" class="text-blue-600 hover:underline">Paper</a></li>
+          <li><a href="https://ebooks.iospress.nl/volumearticle/75779?_gl=1*1cvazm4*_up*MQ..*_ga*MTk4MDMyMTg5Ni4xNzY0Njg5MTA4*_ga_6N3Q0141SM*czE3NjQ2ODkxMDgkbzEkZzEkdDE3NjQ2ODkxMjkkajM5JGwwJGgw"  class="text-blue-600 hover:underline">Paper</a></li>
+          <li><a href="https://github.com/benhamscher/transferring-styles-for-reduced-texture-bias-and-improved-robustness-in-semantic-segmentation/tree/main" class="text-blue-600 hover:underline">GitHub</a></li>
+          <li><a href="https://arxiv.org/abs/2503.12453" class="text-blue-600 hover:underline">Shape bias in semantic segmentation</a></li>
+          <li><a href="https://github.com/eheinert/reducing-texture-bias-of-dnns-via-eed/" class="text-blue-600 hover:underline">EED diffusion</a></li>
         </ul>
       </section>
 
@@ -499,31 +363,13 @@
               </a>
             </p>
           </div>
-      
-          <!-- Just scan it -->
-          <div class="w-40 flex flex-col items-center">
-            <a href="https://www.ki-deltalearning.de/" target="_blank" rel="noopener noreferrer">
-              <img
-                src="./assets/images/project-delta-learning.png"
-                alt="Just scan it 3d Logo"
-                loading="lazy"
-                class="w-full h-auto"
-              >
-            </a>
-            <p class="mt-2 text-sm text-gray-600 text-center">
-              <a
-                href="https://www.ki-deltalearning.de/"
-                class="text-blue-600 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                KI Delta Learning
-              </a>
-            </p>
-          </div>
         </div>
         <p>
-          This work is supported by the German Federal Ministry for Economic Affairs and Climate Action, within the project “KI Delta Learning”, grant no. 19A19013Q.
+          A. M., E. H. and M. R. acknowledge support through the junior re-
+          search group project “UnrEAL” by the German Federal Ministry of
+          Research, Technology and Space (BMFTR), grant no. 01IS22069.
+          A. M., and M. R. further acknowledge support through the project
+          “REFRAME” by BMFTR, grant no. 01IS24073C.
         </p>
       </section>
 
@@ -538,14 +384,12 @@
                       bg-gray-100 rounded-lg p-3
                       text-[0.70rem] leading-5 font-mono
                       text-gray-700 select-all">
-                      @InProceedings{van_Betteray_2023_ICCV,
-                        author    = {van Betteray, Antonia and Rottmann, Matthias and Kahl, Karsten},
-                        title     = {MGiaD: Multigrid in all Dimensions. Efficiency and Robustness by Weight Sharing and Coarsening in Resolution and Channel Dimensions},
-                        booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops},
-                        month     = {October},
-                        year      = {2023},
-                        pages     = {1292-1301}
-                    }
+                      @inproceedings{hamscher2025transferring,
+                        title     = {Transferring Styles for Reduced Texture Bias and Improved Robustness in Semantic Segmentation Networks},
+                        author    = {Hamscher, Ben and Heinert, Edgar and M{\"u}tze, Annika and Maag, Kira and Rottmann, Matthias},
+                        booktitle = {Proceedings of the European Conference on Artificial Intelligence (ECAI)},
+                        year      = {2025}
+                      }
           </pre>
 
           <!-- copy‑to‑clipboard button -->
@@ -578,7 +422,7 @@
         <h2 class="text-2xl font-semibold">Contact</h2>
         <p class="text-sm">Have questions or want to collaborate? Reach out:</p>
         <ul class="space-y-1 text-sm">
-          <li>Email: <a href="mailto:antonia.vanbetteray[at]uni-osnabrueck.de" class="text-blue-600 hover:underline">antonia.vanbetteray[at]uni-osnabrueck.de</a></li>
+          <li>Email: <a href="mailto:ben.hamscher[at]hhu.de" class="text-blue-600 hover:underline">ben.hamscher[at]hhu.de</a></li>
         </ul>
       </section>
 
